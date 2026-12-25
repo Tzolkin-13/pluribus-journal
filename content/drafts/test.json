@@ -1,0 +1,26 @@
+{
+  "slug": "test",
+  "category": "science",
+  "date": "2026-12-25",
+  "author": "Test",
+  "readingMinutes": 1,
+  "featured": false,
+  "status": "draft",
+  "title": {
+    "tr": "Test",
+    "en": "Test"
+  },
+  "excerpt": {
+    "tr": "Test",
+    "en": "Test"
+  },
+  "content": {
+    "tr": [
+      "Teat"
+    ],
+    "en": [
+      "Test"
+    ]
+  },
+  "sources": []
+}
