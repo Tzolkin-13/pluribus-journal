@@ -140,7 +140,7 @@ export default function Home() {
         </div>
         <div className="topic-grid">
           {t.cards.map(([number, title, description], index) => (
-            <a className="topic-card" href="#principles" key={number}>
+            <a className="topic-card" href={'/category/' + ["science", "theories", "mathematics", "finance", "ancient-civilizations", "popular-culture"][index]} key={number}>
               <div className={"topic-art art-" + index}><span>{["◌", "⌘", "∑", "◈", "⌖", "✳"][index]}</span></div>
               <div className="topic-meta"><span>{number} / 06</span><span>↗</span></div>
               <h3>{title}</h3>
