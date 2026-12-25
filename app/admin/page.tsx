@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 
 type Draft = { name: string; path: string; url?: string };
 const categories = [
@@ -73,7 +74,7 @@ export default function EditorialAdminPage() {
 
   return (
     <main className="admin-shell">
-      <header className="admin-top"><a href="/">P. <span>PLURIBUS Journal</span></a><span>EDITORIAL DESK / PRIVATE</span></header>
+      <header className="admin-top"><Link href="/">P. <span>PLURIBUS Journal</span></Link><span>EDITORIAL DESK / PRIVATE</span></header>
       {!authenticated ? (
         <section className="admin-login">
           <p className="eyebrow">RESTRICTED ACCESS</p>
