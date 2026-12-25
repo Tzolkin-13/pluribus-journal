@@ -1,3 +1,6 @@
+import fs from "node:fs";
+import path from "node:path";
+
 export type Locale = "tr" | "en";
 
 export type Category = {
@@ -31,9 +34,38 @@ export const categories: Category[] = [
   { slug: "ancient-civilizations", title: { tr: "Antik Uygarlıklar", en: "Ancient Civilizations" }, description: { tr: "Geçmiş toplumlar ve arkeolojik miras.", en: "Past societies and archaeological heritage." } },
 ];
 
-// Only articles with status "published" are exposed publicly.
-// Drafts remain in the source until an editorial workflow is connected.
-export const articles: Article[] = [];
+function loadPublishedArticles(): Article[] {
+  const directory = path.join(process.cwd(), "content", "published");
+  if (!fs.existsSync(directory)) return [];
+
+  return fs.readdirSync(directory)
+    .filter((file) => file.endsWith(".json"))
+    .sort()
+    .flatMap((file) => {
+      try {
+        const raw: unknown = JSON.parse(fs.readFileSync(path.join(directory, file), "utf8"));
+        if (!raw || typeof raw !== "object") return [];
+        const article = raw as Article;
+        const valid =
+          article.status === "published" &&
+          typeof article.slug === "string" &&
+          typeof article.category === "string" &&
+          typeof article.date === "string" &&
+          typeof article.author === "string" &&
+          article.title && typeof article.title.tr === "string" &&
+          article.excerpt && typeof article.excerpt.tr === "string" &&
+          article.content && Array.isArray(article.content.tr) &&
+          Array.isArray(article.sources);
+        return valid ? [article] : [];
+      } catch {
+        // Invalid content is excluded from the public site; fix it during editorial review.
+        return [];
+      }
+    });
+}
+
+// Public pages read only approved JSON files from content/published.
+export const articles = loadPublishedArticles();
 
 export function getCategory(slug: string) {
   return categories.find((category) => category.slug === slug);
