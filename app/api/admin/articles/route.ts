@@ -6,6 +6,7 @@ export const dynamic = "force-dynamic";
 
 const OWNER = "Tzolkin-13";
 const REPO = "pluribus-journal";
+const DRAFT_BRANCH = "editorial-drafts";
 const CATEGORIES = new Set(["science", "theories", "mathematics", "finance", "popular-culture", "books", "cinema", "ancient-civilizations"]);
 
 function githubHeaders(token: string): HeadersInit {
@@ -21,7 +22,7 @@ function config() {
 export async function GET(request: NextRequest) {
   if (!isAdminRequest(request)) return NextResponse.json({ error: "Yetkisiz." }, { status: 401 });
   try {
-    const response = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/content/drafts`, {
+    const response = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/content/drafts?ref=${DRAFT_BRANCH}`, {
       headers: githubHeaders(config()),
       cache: "no-store",
     });
@@ -87,8 +88,26 @@ export async function POST(request: NextRequest) {
   };
   let token: string;
   try { token = config(); } catch { return NextResponse.json({ error: "GitHub token ortam değişkeni yapılandırılmamış." }, { status: 503 }); }
-  const apiUrl = `https://api.github.com/repos/${OWNER}/${REPO}/contents/content/drafts/${slug}.json`;
-  const existing = await fetch(apiUrl, { headers: githubHeaders(token), cache: "no-store" });
+  const repoUrl = `https://api.github.com/repos/${OWNER}/${REPO}`;
+  const branchRefUrl = `${repoUrl}/git/ref/heads/${DRAFT_BRANCH}`;
+  let branchRef = await fetch(branchRefUrl, { headers: githubHeaders(token), cache: "no-store" });
+  if (branchRef.status === 404) {
+    const repoResponse = await fetch(repoUrl, { headers: githubHeaders(token), cache: "no-store" });
+    if (!repoResponse.ok) return NextResponse.json({ error: "GitHub deposu okunamadı." }, { status: 502 });
+    const repoData = await repoResponse.json() as { default_branch: string };
+    const baseResponse = await fetch(`${repoUrl}/git/ref/heads/${repoData.default_branch}`, { headers: githubHeaders(token), cache: "no-store" });
+    if (!baseResponse.ok) return NextResponse.json({ error: "Ana dal referansı alınamadı." }, { status: 502 });
+    const baseData = await baseResponse.json() as { object: { sha: string } };
+    const createBranch = await fetch(`${repoUrl}/git/refs`, {
+      method: "POST", headers: githubHeaders(token),
+      body: JSON.stringify({ ref: `refs/heads/${DRAFT_BRANCH}`, sha: baseData.object.sha }),
+    });
+    if (!createBranch.ok && createBranch.status !== 422) return NextResponse.json({ error: "Taslak dalı oluşturulamadı." }, { status: 502 });
+    branchRef = await fetch(branchRefUrl, { headers: githubHeaders(token), cache: "no-store" });
+  }
+  if (!branchRef.ok) return NextResponse.json({ error: "Taslak dalı doğrulanamadı." }, { status: 502 });
+  const apiUrl = `${repoUrl}/contents/content/drafts/${slug}.json`;
+  const existing = await fetch(`${apiUrl}?ref=${DRAFT_BRANCH}`, { headers: githubHeaders(token), cache: "no-store" });
   if (existing.ok) return NextResponse.json({ error: "Bu kısa adla bir taslak zaten var." }, { status: 409 });
   if (existing.status !== 404) return NextResponse.json({ error: "GitHub dosya kontrolü başarısız." }, { status: 502 });
 
@@ -98,6 +117,7 @@ export async function POST(request: NextRequest) {
     body: JSON.stringify({
       message: `Add editorial draft: ${slug}`,
       content: Buffer.from(JSON.stringify(article, null, 2)).toString("base64"),
+      branch: DRAFT_BRANCH,
     }),
   });
   if (!saved.ok) return NextResponse.json({ error: "Taslak GitHub'a kaydedilemedi. Token izinlerini kontrol edin." }, { status: 502 });
