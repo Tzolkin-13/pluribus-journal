@@ -85,7 +85,8 @@ export async function POST(request: NextRequest) {
     },
     sources,
   };
-  const token = config();
+  let token: string;
+  try { token = config(); } catch { return NextResponse.json({ error: "GitHub token ortam değişkeni yapılandırılmamış." }, { status: 503 }); }
   const apiUrl = `https://api.github.com/repos/${OWNER}/${REPO}/contents/content/drafts/${slug}.json`;
   const existing = await fetch(apiUrl, { headers: githubHeaders(token), cache: "no-store" });
   if (existing.ok) return NextResponse.json({ error: "Bu kısa adla bir taslak zaten var." }, { status: 409 });
