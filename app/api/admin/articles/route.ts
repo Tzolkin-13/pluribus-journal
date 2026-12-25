@@ -59,7 +59,8 @@ export async function POST(request: NextRequest) {
 
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || slug.length > 80) return NextResponse.json({ error: "Makale kısa adı geçersiz." }, { status: 400 });
   if (!CATEGORIES.has(category)) return NextResponse.json({ error: "Kategori geçersiz." }, { status: 400 });
-  if (!author || author.length > 100 || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isInteger(minutes) || minutes < 1 || minutes > 180) return NextResponse.json({ error: "Yazar, tarih veya okuma süresi geçersiz." }, { status: 400 });
+  const parsedDate = new Date(date + "T00:00:00Z");
+  if (!author || author.length > 100 || !/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== date || !Number.isInteger(minutes) || minutes < 1 || minutes > 180) return NextResponse.json({ error: "Yazar, tarih veya okuma süresi geçersiz." }, { status: 400 });
   if (!titleTr || !titleEn || !excerptTr || !excerptEn || !contentTr.trim() || !contentEn.trim()) return NextResponse.json({ error: "Türkçe ve İngilizce başlık, özet ve içerik zorunludur." }, { status: 400 });
   if ([titleTr,titleEn,excerptTr,excerptEn,contentTr,contentEn].some((value) => value.length > 30000)) return NextResponse.json({ error: "İçerik sınırı aşıldı." }, { status: 400 });
 
