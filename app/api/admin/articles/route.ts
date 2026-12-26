@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isAdminRequest } from "@/lib/admin-auth";
+import { rejectCrossOrigin } from "@/lib/admin-security";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -36,6 +37,7 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  if (rejectCrossOrigin(request)) return NextResponse.json({ error: "Origin doğrulanamadı." }, { status: 403 });
   if (!isAdminRequest(request)) return NextResponse.json({ error: "Yetkisiz." }, { status: 401 });
   let body: Record<string, unknown>;
   try {
