@@ -108,7 +108,7 @@ export default function LibraryWorkspace() {
           {item.path?<a className="library-open" href={"https://github.com/Tzolkin-13/pluribus-journal/blob/feature/journal-library-foundation/"+item.path} target="_blank" rel="noreferrer">Kaydı aç ↗</a>:<span className="library-open muted">Dosya yolu yok</span>}
         </article>)}
         {!filtered.length&&<div className="library-empty"><h3>Eşleşen kayıt bulunamadı.</h3><p>Arama terimini veya filtreleri değiştir.</p></div>}</div>
-        <p className="library-footnote">Bu panel salt okunurdur. Kayıtların varlığı doğruluk veya yayın onayı anlamına gelmez. Katalog verisi GitHub feature branch üzerinden okunur.</p>
+        <p className="library-footnote">Bu paneldeki kayıt ve durum değişiklikleri GitHub feature branch üzerine yazılır. Kayıtların varlığı doğruluk veya yayın onayı anlamına gelmez.</p>
       </>}
       {message&&<p className="admin-message" role="status">{message}</p>}
     </section>}
