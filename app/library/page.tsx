@@ -45,7 +45,24 @@ export default function LibraryWorkspace() {
     setCatalog(data.catalog as Catalog);
   },[]);
 
-  useEffect(()=>{ void loadCatalog().catch((error)=>setMessage(error instanceof Error?error.message:"Katalog yüklenemedi.")); },[loadCatalog]);
+  useEffect(()=>{
+    let active=true;
+    async function restoreSession(){
+      try{
+        const response=await fetch("/api/admin/session",{cache:"no-store"});
+        if(!response.ok||!active)return;
+        const data=await response.json();
+        if(data.authenticated&&active){
+          setAuthenticated(true);
+          await loadCatalog();
+        }
+      }catch(error){
+        if(active)setMessage(error instanceof Error?error.message:"Oturum kontrol edilemedi.");
+      }
+    }
+    void restoreSession();
+    return ()=>{active=false;};
+  },[loadCatalog]);
 
   async function login(event:React.FormEvent<HTMLFormElement>){
     event.preventDefault();setBusy(true);setMessage("");
