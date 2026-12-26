@@ -2,7 +2,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import type { NextRequest } from "next/server";
 
 const COOKIE_NAME = "pluribus_editor_session";
-const SESSION_SECONDS = 60 * 60 * 8;
+const SESSION_SECONDS = 60 * 60 * 2;
 
 function secret() {
   const value = process.env.JOURNAL_SESSION_SECRET;
@@ -20,14 +20,26 @@ function safeEqual(a: string, b: string) {
   return left.length === right.length && timingSafeEqual(left, right);
 }
 
-export function verifyAdminPassword(candidate: string) {
+function configuredPassword() {
   const configured = process.env.JOURNAL_ADMIN_PASSWORD;
   if (!configured || configured.length < 16) throw new Error("JOURNAL_ADMIN_PASSWORD must be at least 16 characters.");
-  return safeEqual(candidate, configured);
+  return configured;
+}
+
+function authVersion() {
+  return createHmac("sha256", secret()).update(configuredPassword()).digest("hex");
+}
+
+export function verifyAdminPassword(candidate: string) {
+  return safeEqual(candidate, configuredPassword());
 }
 
 export function createAdminSession() {
-  const payload = Buffer.from(JSON.stringify({ role: "editor", exp: Math.floor(Date.now() / 1000) + SESSION_SECONDS })).toString("base64url");
+  const payload = Buffer.from(JSON.stringify({
+    role: "editor",
+    exp: Math.floor(Date.now() / 1000) + SESSION_SECONDS,
+    authVersion: authVersion(),
+  })).toString("base64url");
   return { value: payload + "." + signature(payload), maxAge: SESSION_SECONDS, name: COOKIE_NAME };
 }
 
@@ -38,8 +50,14 @@ export function isAdminRequest(request: NextRequest) {
   if (!payload || !suppliedSignature || extra) return false;
   try {
     if (!safeEqual(signature(payload), suppliedSignature)) return false;
-    const data = JSON.parse(Buffer.from(payload, "base64url").toString("utf8")) as { role?: string; exp?: number };
-    return data.role === "editor" && typeof data.exp === "number" && data.exp > Math.floor(Date.now() / 1000);
+    const data = JSON.parse(Buffer.from(payload, "base64url").toString("utf8")) as {
+      role?: string; exp?: number; authVersion?: string;
+    };
+    return data.role === "editor"
+      && typeof data.exp === "number"
+      && data.exp > Math.floor(Date.now() / 1000)
+      && typeof data.authVersion === "string"
+      && safeEqual(authVersion(), data.authVersion);
   } catch {
     return false;
   }
