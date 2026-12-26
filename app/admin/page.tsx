@@ -77,10 +77,10 @@ export default function EditorialAdminPage() {
     finally { setBusy(false); }
   }
 
-  function resetEditor() {
+  function resetEditor(nextMessage = "Yeni taslak formu hazır.") {
     setEditingSlug(null);
     setForm((current) => ({ ...current, slug: "", titleTr: "", titleEn: "", excerptTr: "", excerptEn: "", contentTr: "", contentEn: "", sources: "" }));
-    setMessage("Yeni taslak formu hazır.");
+    setMessage(nextMessage);
   }
 
   async function saveDraft(event: React.FormEvent<HTMLFormElement>) {
@@ -92,8 +92,8 @@ export default function EditorialAdminPage() {
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error ?? "Taslak kaydedilemedi.");
-      setMessage(editingSlug ? "Taslak güncellendi. Henüz yayımlanmadı." : "Taslak GitHub'a kaydedildi. Yayınlanmadı; editoryal inceleme bekliyor.");
-      resetEditor(); await loadDrafts();
+      const successMessage = editingSlug ? "Taslak güncellendi. Henüz yayımlanmadı." : "Taslak GitHub'a kaydedildi. Yayınlanmadı; editoryal inceleme bekliyor.";
+      resetEditor(successMessage); await loadDrafts();
     } catch (error) { setMessage(error instanceof Error ? error.message : "Kaydetme başarısız."); }
     finally { setBusy(false); }
   }
