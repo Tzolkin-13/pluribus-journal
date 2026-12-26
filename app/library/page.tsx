@@ -5,13 +5,13 @@ import Link from "next/link";
 
 type RecordItem = {
   id: string; title: string; title_tr?: string; domain: string; collection: string;
-  record_type: string; status: string; languages?: string[]; summary?: string;
+  record_type: string; status: string; updated?: string; languages?: string[]; summary?: string;
   path?: string; related_article_slug?: string; editorial_note?: string;
 };
 type Catalog = {
   name: string; tagline: string; version: string;
   domains: { id: string; name: string; purpose: string }[];
-  record_states: string[]; records: RecordItem[];
+  record_states: string[]; workflow: { status_transitions: Record<string,string[]> }; records: RecordItem[];
 };
 const statusLabels: Record<string,string> = {
   inbox:"Gelen", draft:"Taslak", research:"Araştırma", testing:"Test", revision:"Revizyon",
@@ -57,6 +57,7 @@ export default function LibraryWorkspace() {
     }catch(error){setMessage(error instanceof Error?error.message:"Giriş başarısız.");}
     finally{setBusy(false);}
   }
+  async function updateStatus(item:RecordItem,nextStatus:string){const previous=item.status;setMessage("");setCatalog((current)=>current?({...current,records:current.records.map((record)=>record.id===item.id?({...record,status:nextStatus}):record)}):current);try{const response=await fetch("/api/admin/library/"+encodeURIComponent(item.id),{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({status:nextStatus})});const data=await response.json();if(!response.ok)throw new Error(data.error??"Durum güncellenemedi.");setMessage(item.id+" kaydının durumu güncellendi.");await loadCatalog();}catch(error){setCatalog((current)=>current?({...current,records:current.records.map((record)=>record.id===item.id?({...record,status:previous}):record)}):current);setMessage(error instanceof Error?error.message:"Durum güncellenemedi.");}}
   async function createRecord(event:React.FormEvent<HTMLFormElement>){event.preventDefault();setSaving(true);setMessage("");try{const response=await fetch("/api/admin/library",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(draft)});const data=await response.json();if(!response.ok)throw new Error(data.error??"Kayıt oluşturulamadı.");setMessage("Kayıt oluşturuldu ve GitHub feature branch üzerine kaydedildi.");setShowCreate(false);setDraft({title:"",title_tr:"",domain:"research-lab",record_type:"research-dossier",collection:"science",owner:"PLURIBUS",summary:"",evidence_label:"hypothesis",content:""});await loadCatalog();}catch(error){setMessage(error instanceof Error?error.message:"Kayıt oluşturulamadı.");}finally{setSaving(false);}}
   async function logout(){
     await fetch("/api/admin/logout",{method:"POST"});
@@ -102,7 +103,7 @@ export default function LibraryWorkspace() {
           <select aria-label="Alana göre filtrele" value={domain} onChange={(event)=>setDomain(event.target.value)}><option value="all">Tüm çalışma alanları</option>{catalog.domains.map((item)=><option key={item.id} value={item.id}>{item.name}</option>)}</select>
         </div>
         <div className="library-record-list">{filtered.map((item)=><article className="library-record" key={item.id}>
-          <div className="library-record-id">{item.id}<span className={"library-status status-"+item.status}>{statusLabels[item.status]??item.status}</span></div>
+          <div className="library-record-id">{item.id}<span className={"library-status status-"+item.status}>{statusLabels[item.status]??item.status}</span><label className="library-status-control">Durumu<select aria-label={"Durumu değiştir: "+item.id} value={item.status} onChange={(e)=>void updateStatus(item,e.target.value)}><option value={item.status}>{statusLabels[item.status]??item.status}</option>{(catalog.workflow.status_transitions[item.status]??[]).map((next)=><option key={next} value={next}>{statusLabels[next]??next}</option>)}</select></label></div>
           <div className="library-record-main"><h3>{item.title_tr??item.title}</h3><p>{item.summary??"Bu kayıt için henüz özet eklenmedi."}</p><div className="library-record-meta">{domainLabels[item.domain]??item.domain} · {item.record_type} · {(item.languages??[]).join(" / ")}</div>{item.editorial_note&&<small>{item.editorial_note}</small>}</div>
           {item.path?<a className="library-open" href={"https://github.com/Tzolkin-13/pluribus-journal/blob/feature/journal-library-foundation/"+item.path} target="_blank" rel="noreferrer">Kaydı aç ↗</a>:<span className="library-open muted">Dosya yolu yok</span>}
         </article>)}
