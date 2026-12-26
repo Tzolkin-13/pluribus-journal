@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isAdminRequest } from "@/lib/admin-auth";
 import { rejectCrossOrigin } from "@/lib/admin-security";
+import { GitHubApiError, libraryWriteErrorMessage, toLibraryWriteHttpStatus } from "@/lib/github-api-error";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -8,7 +9,7 @@ const OWNER="Tzolkin-13", REPO="pluribus-journal", REF="feature/journal-library-
 const DOMAIN_PATHS:Record<string,string>={"knowledge-core":"knowledge","research-lab":"research","intelligence-development":"capabilities","technology-lab":"technology","editorial-public-knowledge":"editorial"};
 const DOMAIN_CODES:Record<string,string>={"knowledge-core":"KNO","research-lab":"RES","intelligence-development":"INT","technology-lab":"TEC","editorial-public-knowledge":"EDT"};
 function headers(token:string):HeadersInit{return{Accept:"application/vnd.github+json",Authorization:`Bearer ${token}`,"X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json"};}
-async function gh<T>(url:string,token:string,init?:RequestInit):Promise<T>{const response=await fetch(url,{...init,headers:{...headers(token),...(init?.headers??{})},cache:"no-store"});if(!response.ok)throw new Error(`GitHub API ${response.status}`);return response.json() as Promise<T>;}
+async function gh<T>(url:string,token:string,init?:RequestInit):Promise<T>{const response=await fetch(url,{...init,headers:{...headers(token),...(init?.headers??{})},cache:"no-store"});if(!response.ok)throw new GitHubApiError(response.status);return response.json() as Promise<T>;}
 export async function GET(request:NextRequest){
  if(!isAdminRequest(request))return NextResponse.json({error:"Yetkisiz."},{status:401});
  try{const response=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/library/catalog.json?ref=${REF}`,{headers:{Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"},cache:"no-store"});if(!response.ok)return NextResponse.json({error:"Library kataloğu GitHub'dan alınamadı."},{status:502});const file=await response.json() as {content?:string;encoding?:string;html_url?:string};if(!file.content||file.encoding!=="base64")return NextResponse.json({error:"Katalog dosyası okunamadı."},{status:502});const catalog=JSON.parse(Buffer.from(file.content.replace(/\n/g,""),"base64").toString("utf8"));return NextResponse.json({catalog:catalog.library,source:file.html_url??null});}
@@ -36,5 +37,5 @@ export async function POST(request:NextRequest){
   const commit=await gh<{sha:string}>(`${base}/git/commits`,token,{method:"POST",body:JSON.stringify({message:`Add Library record: ${id}`,tree:tree.sha,parents:[branch.object.sha]})});
   await gh(`${base}/git/refs/heads/${REF}`,token,{method:"PATCH",body:JSON.stringify({sha:commit.sha,force:false})});
   return NextResponse.json({ok:true,record,commit:commit.sha},{status:201});
- }catch(error){return NextResponse.json({error:error instanceof Error?error.message:"Kayıt oluşturulamadı."},{status:502});}
+ }catch(error){const status=toLibraryWriteHttpStatus(error);return NextResponse.json({error:libraryWriteErrorMessage(status)},{status});}
 }
