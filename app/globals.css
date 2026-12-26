@@ -159,7 +159,7 @@ button{font:inherit}
 .library-record-heading h2{font:34px 'Playfair Display',serif;margin:0}
 .library-record-heading h2 span{font:12px 'DM Mono',monospace;color:#a1844f}
 .library-record-heading>a{font:10px 'DM Mono',monospace;color:#80643b}
-.library-filters{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px;margin:20px 0}
+.library-filters{display:grid;grid-template-columns:1.5fr 1fr;gap:10px;margin:20px 0}.library-domain-filter{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}.library-domain-filter button{margin:0;padding:10px 12px;border:1px solid #d1cbbd;background:transparent;color:#55534c;font:10px "DM Mono",monospace;cursor:pointer}.library-domain-filter button.active{background:#171b1a;border-color:#171b1a;color:#f3f0e8}
 .library-record-list{border-top:1px solid #d8d3c7}
 .library-record{display:grid;grid-template-columns:145px minmax(0,1fr) 100px;gap:20px;padding:24px 0;border-bottom:1px solid #d8d3c7;align-items:start}
 .library-record-id{font:10px 'DM Mono',monospace;color:#77766f;display:flex;flex-direction:column;gap:12px}
