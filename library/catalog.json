@@ -1,0 +1,59 @@
+{
+  "library": {
+    "name": "PLURIBUS Journal Library",
+    "tagline": "The Knowledge Archive · Beyond the Known.",
+    "version": "1.0",
+    "language_support": ["tr", "en"],
+    "collections": [
+      {"id": "science", "name": "Science", "name_tr": "Bilim"},
+      {"id": "theories", "name": "Theories", "name_tr": "Teoriler"},
+      {"id": "mathematics", "name": "Mathematics", "name_tr": "Matematik"},
+      {"id": "finance", "name": "Finance", "name_tr": "Finans"},
+      {"id": "ancient-civilizations", "name": "Ancient Civilizations", "name_tr": "Antik Uygarlıklar"},
+      {"id": "popular-culture", "name": "Popular Culture", "name_tr": "Popüler Kültür"},
+      {"id": "books", "name": "Books", "name_tr": "Kitaplar"},
+      {"id": "cinema", "name": "Cinema", "name_tr": "Sinema"}
+    ],
+    "record_types": [
+      "article",
+      "research-dossier",
+      "source-record",
+      "dataset",
+      "visual-asset",
+      "glossary-entry",
+      "correction-record"
+    ],
+    "evidence_labels": [
+      "established",
+      "strong-evidence",
+      "active-debate",
+      "hypothesis",
+      "unknown"
+    ],
+    "publication_states": [
+      "draft",
+      "research",
+      "revision",
+      "editorial-review",
+      "approved",
+      "published",
+      "archived",
+      "corrected"
+    ],
+    "records": [
+      {
+        "id": "PJ-SCI-0001",
+        "title": "The Invisible Universe",
+        "title_tr": "Evrenin Görünmeyen Yüzü",
+        "collection": "science",
+        "record_type": "research-dossier",
+        "status": "revision",
+        "languages": ["tr", "en"],
+        "summary": "A research dossier on dark matter, dark energy, observational evidence, competing explanations, and unresolved questions in cosmology.",
+        "editorial_note": "Pilot research is not approved for publication. Verify current literature, claim-to-source links, data provenance, and both language versions.",
+        "related_article_slug": "how-much-of-reality-does-humanity-understand",
+        "human_editor_approval_required": true
+      }
+    ]
+  }
+}
