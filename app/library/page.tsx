@@ -33,6 +33,9 @@ export default function LibraryWorkspace() {
   const [query,setQuery] = useState("");
   const [status,setStatus] = useState("all");
   const [domain,setDomain] = useState("all");
+  const [showCreate,setShowCreate] = useState(false);
+  const [saving,setSaving] = useState(false);
+  const [draft,setDraft] = useState({title:"",title_tr:"",domain:"research-lab",record_type:"research-dossier",collection:"science",owner:"PLURIBUS",summary:"",evidence_label:"hypothesis",content:""});
 
   const loadCatalog = useCallback(async () => {
     const response = await fetch("/api/admin/library",{cache:"no-store"});
@@ -54,6 +57,7 @@ export default function LibraryWorkspace() {
     }catch(error){setMessage(error instanceof Error?error.message:"Giriş başarısız.");}
     finally{setBusy(false);}
   }
+  async function createRecord(event:React.FormEvent<HTMLFormElement>){event.preventDefault();setSaving(true);setMessage("");try{const response=await fetch("/api/admin/library",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(draft)});const data=await response.json();if(!response.ok)throw new Error(data.error??"Kayıt oluşturulamadı.");setMessage("Kayıt oluşturuldu ve GitHub feature branch üzerine kaydedildi.");setShowCreate(false);setDraft({title:"",title_tr:"",domain:"research-lab",record_type:"research-dossier",collection:"science",owner:"PLURIBUS",summary:"",evidence_label:"hypothesis",content:""});await loadCatalog();}catch(error){setMessage(error instanceof Error?error.message:"Kayıt oluşturulamadı.");}finally{setSaving(false);}}
   async function logout(){
     await fetch("/api/admin/logout",{method:"POST"});
     setAuthenticated(false);setCatalog(null);setMessage("Oturum kapatıldı.");
@@ -88,8 +92,10 @@ export default function LibraryWorkspace() {
         </div>
         <div className="library-domain-grid">{catalog.domains.map((item)=><article key={item.id}><span>{item.id.toUpperCase().replaceAll("-"," / ")}</span><h2>{item.name}</h2><p>{item.purpose}</p></article>)}</div>
         <div className="library-record-heading"><div><p className="eyebrow">RECORD REGISTRY</p><h2>Kayıtlar <span>{filtered.length}</span></h2></div>
+          <button type="button" className="library-create-button" onClick={()=>setShowCreate((value)=>!value)}>+ Yeni kayıt</button>
           <a href="https://github.com/Tzolkin-13/pluribus-journal/blob/feature/journal-library-foundation/library/catalog.json" target="_blank" rel="noreferrer">Kataloğu GitHub'da aç ↗</a>
         </div>
+        {showCreate&&<form className="library-create-form" onSubmit={createRecord}><div className="library-create-head"><div><p className="eyebrow">NEW KNOWLEDGE RECORD</p><h3>Yeni Library kaydı</h3></div><button type="button" className="library-cancel" onClick={()=>setShowCreate(false)}>Kapat</button></div><div className="library-create-grid"><label>Başlık<input required maxLength={180} value={draft.title} onChange={(e)=>setDraft({...draft,title:e.target.value})}/></label><label>Türkçe başlık<input value={draft.title_tr} onChange={(e)=>setDraft({...draft,title_tr:e.target.value})}/></label><label>Gelişim alanı<select value={draft.domain} onChange={(e)=>setDraft({...draft,domain:e.target.value})}>{catalog.domains.map((d)=><option key={d.id} value={d.id}>{d.name}</option>)}</select></label><label>Kayıt türü<select value={draft.record_type} onChange={(e)=>setDraft({...draft,record_type:e.target.value})}>{["knowledge-record","research-dossier","experiment-record","source-record","dataset","capability-record","technical-project","editorial-asset"].map(v=><option key={v}>{v}</option>)}</select></label><label>Koleksiyon<input value={draft.collection} onChange={(e)=>setDraft({...draft,collection:e.target.value})}/></label><label>Sorumlu<input required value={draft.owner} onChange={(e)=>setDraft({...draft,owner:e.target.value})}/></label><label>Kanıt durumu<select value={draft.evidence_label} onChange={(e)=>setDraft({...draft,evidence_label:e.target.value})}>{["established","strong-evidence","active-debate","hypothesis","unknown"].map(v=><option key={v}>{v}</option>)}</select></label><label className="wide">Özet<textarea required rows={2} maxLength={1200} value={draft.summary} onChange={(e)=>setDraft({...draft,summary:e.target.value})}/></label><label className="wide">Çalışma notları / içerik (Markdown)<textarea required rows={7} value={draft.content} onChange={(e)=>setDraft({...draft,content:e.target.value})}/></label></div><p className="library-form-note">Kayıt ilk olarak Gelen (inbox) durumunda oluşturulur. Kayıt eklenmesi doğruluk veya yayın onayı değildir.</p><button disabled={saving}>{saving?"Kaydediliyor…":"Kayıt oluştur"}</button></form>}
         <div className="library-filters">
           <input aria-label="Kayıtlarda ara" placeholder="Başlık, kimlik veya özet ara…" value={query} onChange={(event)=>setQuery(event.target.value)}/>
           <select aria-label="Duruma göre filtrele" value={status} onChange={(event)=>setStatus(event.target.value)}><option value="all">Tüm durumlar</option>{catalog.record_states.map((value)=><option key={value} value={value}>{statusLabels[value]??value}</option>)}</select>
