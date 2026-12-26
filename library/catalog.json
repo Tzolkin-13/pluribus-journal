@@ -148,6 +148,25 @@
         "human_editor_approval_required": true,
         "path": "library/research/PJ-SCI-0001-the-invisible-universe.md",
         "updated": "2026-12-26"
+      },
+      {
+        "id": "PJ-RES-20261226-SPIRALGEOMETRICC",
+        "title": "Spiral Geometric Center — Experimental Notes",
+        "title_tr": "Spiral Geometrik Merkez Deney Notları",
+        "domain": "research-lab",
+        "collection": "science",
+        "record_type": "research-dossier",
+        "status": "inbox",
+        "languages": [
+          "tr"
+        ],
+        "summary": "Test",
+        "evidence_label": "hypothesis",
+        "path": "library/research/pj-res-20261226-spiralgeometricc-spiral-geometric-center-experimental-notes.md",
+        "created": "2026-12-26",
+        "updated": "2026-12-26",
+        "owner": "PLURIBUS",
+        "human_editor_approval_required": true
       }
     ],
     "workflow": {
