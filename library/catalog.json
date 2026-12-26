@@ -137,7 +137,7 @@
         "domain": "research-lab",
         "collection": "science",
         "record_type": "research-dossier",
-        "status": "testing",
+        "status": "revision",
         "languages": [
           "tr",
           "en"
