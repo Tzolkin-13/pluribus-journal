@@ -1,0 +1,57 @@
+{
+  "slug": "how-much-of-reality-does-humanity-understand",
+  "category": "science",
+  "date": "2026-12-26",
+  "author": "PLURIBUS Journal Editorial Desk",
+  "readingMinutes": 6,
+  "featured": true,
+  "title": {
+    "tr": "İnsanlık Gerçekliği Ne Kadar Tanıyor?",
+    "en": "How Much of Reality Does Humanity Truly Understand?"
+  },
+  "excerpt": {
+    "tr": "Bilginin sınırları, evrenin bilinmeyenleri ve bilimsel keşfin neden bitmeyen bir yolculuk olduğu üzerine.",
+    "en": "On the limits of knowledge, the unknown universe, and why scientific discovery remains an unfinished journey."
+  },
+  "content": {
+    "tr": [
+      "İnsanlık, evrenin geçmişini inceleyebiliyor, atomun yapısını çözümleyebiliyor, uzak galaksilerden gelen ışığı analiz edebiliyor ve yaşamın temel mekanizmalarını açıklayabiliyor. Ancak bilimsel ilerlemenin ortaya çıkardığı en çarpıcı gerçeklerden biri, bilgi arttıkça yeni soruların da ortaya çıkmasıdır.",
+      "Bu bir çelişki değildir. Bilim, tamamlanmış bir bilgi deposu değil; gözlem, ölçüm, deney, eleştiri ve yeniden değerlendirme yoluyla gelişen bir süreçtir.",
+      "Modern kozmolojinin standart modelinde evrenin madde-enerji içeriğinin yaklaşık yüzde 5'i sıradan madde, yüzde 27'si karanlık madde ve yüzde 68'i karanlık enerji olarak tanımlanır. Bunlar doğrudan sayılmış nesneler değil, kozmolojik gözlemler ve modellerden çıkarılan yaklaşık oranlardır.",
+      "Karanlık madde ile karanlık enerji aynı şey değildir. Karanlık maddenin varlığı; galaksilerin hareketleri ve kütleçekimsel merceklenme gibi etkiler üzerinden çıkarılır. Buna rağmen karanlık maddenin hangi parçacıklardan ya da başka bir fiziksel yapıdan oluştuğu kesin olarak bilinmemektedir.",
+      "Karanlık enerji ise evrenin genişlemesinin hızlanmasını açıklamak için kullanılan addır. Bu hızlanmanın altında yatan fiziksel mekanizma hâlâ araştırılmaktadır. Dolayısıyla evrenin büyük bölümünü oluşturan bileşenlerin doğası hakkında tamamlanmış bir açıklamaya sahip değiliz.",
+      "Bilimsel ölçümlerin belirsizliği vardır. Sonuçlar kullanılan araçlara, yöntemlere, örneklemlere ve deney koşullarına bağlıdır. Belirsizliği açıkça belirtmek bilimi zayıflatmaz; hangi sonuca ne ölçüde güvenilebileceğini değerlendirmeyi mümkün kılar.",
+      "Bilimsel bir sonucun tekrarlanabilirliği ve bağımsız araştırmalarla sınanması, güvenilir bilgi üretiminin önemli parçalarıdır. Bir açıklamanın yeni kanıtlarla gözden geçirilmesi de bilimin başarısızlığı olmak zorunda değildir; daha iyi bir model geliştirme sürecinin parçası olabilir.",
+      "Bilinmeyenleri de iki düzeyde düşünebiliriz: Varlığına dair gözlemsel ipuçları bulunan ancak açıklaması tamamlanmamış olgular ve henüz doğru sorusunu kuramadığımız, mevcut kavramsal çerçevemizin dışında kalabilecek olasılıklar. İkinci gruptaki fikirler düşünsel olasılıklardır; kanıtlanmış bilimsel sonuçlar olarak sunulamaz.",
+      "Bilim her soruya hemen cevap vermez. Gücü, kanıtlarla desteklenen açıklamalarla henüz sınanmamış varsayımları ayırmaya çalışmasındadır. Belki de bilimsel ilerlemenin en önemli göstergesi yalnızca cevaplanan soruların sayısı değil, daha doğru sorular sorabilme becerisidir.",
+      "İnsanlık gerçekliği bütünüyle tanıdığını söyleyemez. Ancak gözlem, kanıt ve eleştirel değerlendirme yoluyla gerçekliğe ilişkin modellerini geliştirebilir. Bilginin sınırları, keşfin sona erdiği yer değil; yeni araştırmaların başladığı noktadır."
+    ],
+    "en": [
+      "Humanity can investigate the history of the universe, analyze the structure of atoms, study light arriving from distant galaxies, and explain many of the fundamental mechanisms of life. Yet one striking consequence of scientific progress is that every increase in knowledge can reveal further questions.",
+      "This is not a contradiction. Science is not a finished repository of facts; it is an evolving process shaped by observation, measurement, experimentation, criticism, and revision.",
+      "In the standard model of modern cosmology, approximately 5% of the universe's mass-energy content is ordinary matter, around 27% is dark matter, and roughly 68% is dark energy. These are approximate proportions inferred from cosmological observations and models, not a direct inventory of individually observed objects.",
+      "Dark matter and dark energy are not the same. The presence of dark matter is inferred from effects such as galaxy motions and gravitational lensing. Nevertheless, its underlying physical nature—whether a particular particle or another form of matter—has not been established.",
+      "Dark energy is the name used for the phenomenon associated with the accelerated expansion of the universe. The physical mechanism behind this acceleration remains under investigation. We therefore do not yet have a complete explanation for the nature of the components thought to dominate the universe's cosmic budget.",
+      "Scientific measurements involve uncertainty. Results depend on instruments, methods, samples, and experimental conditions. Stating uncertainty does not weaken science; it helps determine how much confidence a result deserves.",
+      "Reproducibility and independent testing are important parts of reliable scientific inquiry. Revising an explanation in light of new evidence does not necessarily mean science has failed; it can be part of developing a better model.",
+      "The unknown can be considered at two levels: phenomena for which observational clues exist but explanations remain incomplete, and possibilities for which we may not yet know how to formulate the right question. Ideas in the second category may be intellectually imaginable, but they cannot be presented as established scientific findings.",
+      "Science does not answer every question immediately. Its strength lies in distinguishing explanations supported by evidence from assumptions that have not yet been tested. Perhaps a key measure of scientific progress is not only the number of questions answered, but our growing ability to ask better ones.",
+      "Humanity cannot claim to understand reality in its entirety. It can, however, improve its models of reality through observation, evidence, and critical assessment. The limits of knowledge are not necessarily where discovery ends; they are where new investigations begin."
+    ]
+  },
+  "sources": [
+    {
+      "label": "NASA Science — Dark Matter",
+      "url": "https://science.nasa.gov/dark-matter/"
+    },
+    {
+      "label": "NASA Science — What Is Dark Energy?",
+      "url": "https://science.nasa.gov/dark-energy/"
+    },
+    {
+      "label": "National Academies of Sciences, Engineering, and Medicine (2019) — Reproducibility and Replicability in Science",
+      "url": "https://doi.org/10.17226/25303"
+    }
+  ],
+  "status": "published"
+}
