@@ -1,9 +1,24 @@
 {
   "library": {
     "name": "PLURIBUS Journal Library",
-    "tagline": "The Knowledge Archive · Beyond the Known.",
-    "version": "1.0",
+    "tagline": "The Knowledge & Development Environment · Beyond the Known.",
+    "version": "1.1",
     "language_support": ["tr", "en"],
+    "domains": [
+      {"id": "knowledge-core", "name": "Knowledge Core", "purpose": "Curated knowledge, sources, concepts, books, and datasets."},
+      {"id": "research-lab", "name": "Research Lab", "purpose": "Research questions, hypotheses, experiments, models, and results."},
+      {"id": "intelligence-development", "name": "Intelligence Development", "purpose": "Reasoning methods, analytical workflows, benchmarks, and capability improvements."},
+      {"id": "technology-lab", "name": "Technology Lab", "purpose": "Software, algorithms, tools, prototypes, and technical evaluations."},
+      {"id": "editorial-public-knowledge", "name": "Editorial & Public Knowledge", "purpose": "Articles, explainers, education, video scripts, debates, and publication packages."}
+    ],
+    "development_cycle": [
+      "acquire-knowledge",
+      "research",
+      "experiment-and-test",
+      "analyze-errors",
+      "improve-methods-and-capabilities",
+      "share-validated-knowledge"
+    ],
     "collections": [
       {"id": "science", "name": "Science", "name_tr": "Bilim"},
       {"id": "theories", "name": "Theories", "name_tr": "Teoriler"},
@@ -15,36 +30,41 @@
       {"id": "cinema", "name": "Cinema", "name_tr": "Sinema"}
     ],
     "record_types": [
-      "article",
+      "knowledge-record",
       "research-dossier",
+      "experiment-record",
       "source-record",
       "dataset",
-      "visual-asset",
-      "glossary-entry",
-      "correction-record"
+      "capability-record",
+      "technical-project",
+      "editorial-asset"
     ],
-    "evidence_labels": [
-      "established",
-      "strong-evidence",
-      "active-debate",
-      "hypothesis",
-      "unknown"
-    ],
-    "publication_states": [
+    "evidence_labels": ["established", "strong-evidence", "active-debate", "hypothesis", "unknown"],
+    "record_states": [
+      "inbox",
       "draft",
       "research",
+      "testing",
       "revision",
+      "internal-review",
       "editorial-review",
       "approved",
       "published",
       "archived",
       "corrected"
     ],
+    "governance": {
+      "final_publication_authority": "Founder / Editor-in-Chief",
+      "ai_may": ["research", "draft", "test", "challenge", "cross-check", "recommend"],
+      "ai_may_not": ["grant-final-publication-approval"],
+      "library_inclusion_implies_validation": false
+    },
     "records": [
       {
         "id": "PJ-SCI-0001",
         "title": "The Invisible Universe",
         "title_tr": "Evrenin Görünmeyen Yüzü",
+        "domain": "research-lab",
         "collection": "science",
         "record_type": "research-dossier",
         "status": "revision",
