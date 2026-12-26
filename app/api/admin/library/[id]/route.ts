@@ -1,10 +1,12 @@
 import { NextRequest,NextResponse } from "next/server";
 import { isAdminRequest } from "@/lib/admin-auth";
+import { rejectCrossOrigin } from "@/lib/admin-security";
 export const runtime="nodejs";
 const OWNER="Tzolkin-13",REPO="pluribus-journal",REF="feature/journal-library-foundation";
 function headers(token:string):HeadersInit{return{Accept:"application/vnd.github+json",Authorization:`Bearer ${token}`,"X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json"};}
 async function gh<T>(url:string,token:string,init?:RequestInit):Promise<T>{const r=await fetch(url,{...init,headers:{...headers(token),...(init?.headers??{})},cache:"no-store"});if(!r.ok)throw new Error(`GitHub API ${r.status}`);return r.json() as Promise<T>;}
 export async function PATCH(request:NextRequest,{params}:{params:Promise<{id:string}>}){
+ if(rejectCrossOrigin(request))return NextResponse.json({error:"Origin doğrulanamadı."},{status:403});
  if(!isAdminRequest(request))return NextResponse.json({error:"Yetkisiz."},{status:401});
  const token=process.env.GITHUB_CONTENTS_TOKEN;if(!token)return NextResponse.json({error:"GitHub token yapılandırılmamış."},{status:503});
  const {id}=await params;let body:Record<string,unknown>;try{body=await request.json() as Record<string,unknown>;}catch{return NextResponse.json({error:"Geçersiz JSON."},{status:400});}
