@@ -4,7 +4,7 @@
 - **Domain:** research-lab
 - **Collection:** science
 - **Record type:** research-dossier
-- **Status:** revision
+- **Status:** research
 - **Repository path:** library/research/PJ-SCI-0001-the-invisible-universe.md
 - **Owner:** Founder / Editor-in-Chief
 - **Contributors:** PLURIBUS research assistance; human editorial review required
