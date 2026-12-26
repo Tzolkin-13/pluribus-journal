@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isAdminRequest } from "@/lib/admin-auth";
+import { rejectCrossOrigin } from "@/lib/admin-security";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -14,6 +15,7 @@ export async function GET(request:NextRequest){
  catch{return NextResponse.json({error:"Library verisi çözümlenemedi."},{status:502});}
 }
 export async function POST(request:NextRequest){
+ if(rejectCrossOrigin(request))return NextResponse.json({error:"Origin doğrulanamadı."},{status:403});
  if(!isAdminRequest(request))return NextResponse.json({error:"Yetkisiz."},{status:401});
  const token=process.env.GITHUB_CONTENTS_TOKEN;if(!token)return NextResponse.json({error:"GitHub token yapılandırılmamış."},{status:503});
  let body:Record<string,unknown>;try{body=await request.json() as Record<string,unknown>;}catch{return NextResponse.json({error:"Geçersiz JSON."},{status:400});}
