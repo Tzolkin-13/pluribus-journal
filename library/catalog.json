@@ -156,7 +156,7 @@
         "domain": "research-lab",
         "collection": "science",
         "record_type": "research-dossier",
-        "status": "inbox",
+        "status": "draft",
         "languages": [
           "tr"
         ],
