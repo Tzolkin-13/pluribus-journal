@@ -140,3 +140,40 @@ button{font:inherit}
 .admin-note{border-top:1px solid #d8d3c7;padding-top:18px;margin-top:25px;color:#77766f;font-size:11px;line-height:1.8}
 .admin-footer{border-top:1px solid #d8d3c7;padding:20px 24px;text-align:center;color:#8a867c;font:9px 'DM Mono',monospace;letter-spacing:1.3px}
 @media(max-width:760px){.admin-columns{grid-template-columns:1fr;gap:35px}.admin-drafts{position:static}.admin-heading{align-items:flex-start;gap:15px;flex-direction:column}.admin-two{grid-template-columns:1fr}.admin-top{font-size:8px}}
+
+
+/* Private PLURIBUS Library workspace */
+.library-workspace{width:min(1180px,calc(100% - 48px));margin:55px auto 90px}
+.library-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.library-outline{border:1px solid #d1cbbd;padding:13px 16px;font:10px 'DM Mono',monospace;letter-spacing:.5px}
+.library-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:35px 0}
+.library-stats article{border:1px solid #d8d3c7;padding:20px;display:flex;flex-direction:column;gap:12px}
+.library-stats span,.library-domain-grid article>span{font:9px 'DM Mono',monospace;letter-spacing:1px;color:#8a806e}
+.library-stats strong{font:36px 'Playfair Display',serif;font-weight:500}
+.library-domain-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:0 0 65px}
+.library-domain-grid article{background:#e9e5da;padding:17px;min-height:175px}
+.library-domain-grid h2{font:19px/1.2 'Playfair Display',serif;margin:15px 0 8px}
+.library-domain-grid p{font-size:11px;line-height:1.7;color:#77766f}
+.library-record-heading{display:flex;justify-content:space-between;align-items:end;border-bottom:1px solid #d8d3c7;padding-bottom:18px}
+.library-record-heading .eyebrow{margin:0 0 9px}
+.library-record-heading h2{font:34px 'Playfair Display',serif;margin:0}
+.library-record-heading h2 span{font:12px 'DM Mono',monospace;color:#a1844f}
+.library-record-heading>a{font:10px 'DM Mono',monospace;color:#80643b}
+.library-filters{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px;margin:20px 0}
+.library-record-list{border-top:1px solid #d8d3c7}
+.library-record{display:grid;grid-template-columns:145px minmax(0,1fr) 100px;gap:20px;padding:24px 0;border-bottom:1px solid #d8d3c7;align-items:start}
+.library-record-id{font:10px 'DM Mono',monospace;color:#77766f;display:flex;flex-direction:column;gap:12px}
+.library-status{display:inline-block;width:max-content;padding:5px 7px;border:1px solid #cfc7b6;color:#80643b;font-size:9px}
+.status-published,.status-approved{color:#3f6b4c;border-color:#a7bba8}
+.status-revision,.status-testing{color:#916b2f;border-color:#d4bd91}
+.library-record-main h3{font:24px 'Playfair Display',serif;font-weight:500;margin:0 0 8px}
+.library-record-main p{font-size:12px;line-height:1.8;color:#68665f;margin:0 0 12px}
+.library-record-meta{font:9px 'DM Mono',monospace;color:#8a806e;letter-spacing:.4px}
+.library-record-main small{display:block;margin-top:12px;font-size:11px;line-height:1.7;color:#80643b}
+.library-open{font:10px 'DM Mono',monospace;color:#80643b;text-align:right}
+.library-open.muted{color:#aaa}
+.library-empty{text-align:center;padding:55px 15px;color:#77766f}
+.library-empty h3{font:24px 'Playfair Display',serif;color:#171916}
+.library-footnote{border-top:1px solid #d8d3c7;padding-top:18px;margin-top:45px;font-size:11px;line-height:1.8;color:#77766f}
+@media(max-width:900px){.library-domain-grid{grid-template-columns:repeat(2,1fr)}.library-stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.library-workspace{width:calc(100% - 38px);margin:35px auto 65px}.library-actions{width:100%}.library-actions>*{flex:1;text-align:center}.library-domain-grid{grid-template-columns:1fr 1fr;gap:8px}.library-domain-grid article{min-height:160px;padding:13px}.library-filters{grid-template-columns:1fr}.library-record{grid-template-columns:1fr;gap:10px}.library-open{text-align:left}.library-record-heading{align-items:start;gap:12px;flex-direction:column}.library-record-heading h2{font-size:29px}}
