@@ -156,7 +156,7 @@
         "domain": "research-lab",
         "collection": "science",
         "record_type": "research-dossier",
-        "status": "approved",
+        "status": "revision",
         "languages": [
           "tr"
         ],
