@@ -141,7 +141,7 @@ export default function EditorialAdminPage() {
               <label>Her satır: Kaynak başlığı | https://adres</label>
               <textarea rows={3} value={form.sources} onChange={(e) => update("sources", e.target.value)} placeholder={"Makale / kurum / tarih | https://…"} />
               <button disabled={busy}>{busy ? "Kaydediliyor…" : editingSlug ? "Taslağı güncelle" : "Taslağı GitHub'a kaydet"}</button>
-              {editingSlug && <button type="button" className="admin-logout" disabled={busy} onClick={resetEditor}>Düzenlemeyi iptal et</button>}
+              {editingSlug && <button type="button" className="admin-logout" disabled={busy} onClick={() => resetEditor()}>Düzenlemeyi iptal et</button>}
               {message && <p className="admin-message" role="status">{message}</p>}
             </form>
             <aside className="admin-drafts">
