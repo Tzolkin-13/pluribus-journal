@@ -3,7 +3,7 @@
 - **Record ID:** PJ-RES-20261226-SPIRALGEOMETRICC
 - **Domain:** research-lab
 - **Type:** research-dossier
-- **Status:** internal-review
+- **Status:** approved
 - **Owner:** PLURIBUS
 - **Created:** 2026-12-26
 - **Updated:** 2026-12-26
