@@ -1,16 +1,31 @@
 # PLURIBUS Journal Library
-**The Knowledge Archive · Beyond the Known.**
+**The Knowledge & Development Environment · Beyond the Known.**
 
-PLURIBUS Journal Library is the journal's curated knowledge archive. It preserves published work, research dossiers, source records, datasets, visual materials, and editorial decisions so that future work can build on traceable evidence.
+PLURIBUS Journal Library is the shared knowledge and development environment of PLURIBUS. It is not merely a publication archive. It is where knowledge is collected, research is conducted, hypotheses are tested, methods and capabilities are improved, mistakes are documented, and validated insights are prepared for public communication.
 
-## Mission
-- Preserve and organize knowledge produced or curated by PLURIBUS Journal.
-- Make the evidence behind published claims inspectable.
-- Connect related research across disciplines and time.
-- Distinguish established findings, active debates, hypotheses, and unresolved questions.
-- Support public learning without presenting uncertainty as certainty.
+The Journal is the public-facing publication layer. The Library is the development environment that supports it.
 
-## Collections
+## Purpose
+- Build a traceable, cumulative knowledge base.
+- Support research, experimentation, critical analysis, and capability development.
+- Preserve successful and unsuccessful experiments with their methods and lessons.
+- Connect research across disciplines and projects.
+- Turn sufficiently validated work into articles, educational material, and public discussions.
+- Keep uncertainty, limitations, and disagreements visible.
+
+## Five development domains
+1. **Knowledge Core** — scientific and scholarly sources, books, datasets, concepts, and the shared knowledge base.
+2. **Research Lab** — research questions, hypotheses, experiments, mathematical models, replication, and research results.
+3. **Intelligence Development** — reasoning methods, analytical workflows, evaluation benchmarks, problem-solving methods, and documented capability improvements.
+4. **Technology Lab** — software, algorithms, tools, prototypes, technical evaluations, and reproducible builds.
+5. **Editorial & Public Knowledge** — articles, explainers, educational resources, video scripts, debates, and publication packages.
+
+## Development cycle
+**Acquire knowledge → Research → Experiment and test → Analyze errors → Improve methods and capabilities → Share validated knowledge.**
+
+The cycle is iterative. Negative results and failed experiments are retained when their methods and limitations are documented.
+
+## Public Journal collections
 1. **Science** — astronomy, physics, biology, earth and environmental sciences.
 2. **Theories** — explanatory frameworks, competing hypotheses, critical examinations.
 3. **Mathematics** — mathematical ideas, proofs, methods, and applications.
@@ -21,13 +36,14 @@ PLURIBUS Journal Library is the journal's curated knowledge archive. It preserve
 8. **Cinema** — film analysis, visual storytelling, and cultural criticism.
 
 ## Library record types
-- **Article:** published or approved editorial work.
-- **Research dossier:** structured research supporting one or more articles.
+- **Knowledge record:** a concept, definition, framework, or curated body of knowledge.
+- **Research dossier:** structured research supporting one or more outputs.
+- **Experiment record:** question, hypothesis, method, variables, results, limitations, and reproducibility notes.
 - **Source record:** bibliographic record with claim-level relevance and verification notes.
 - **Dataset:** original or reused data with provenance, license, and processing notes.
-- **Visual asset:** chart, diagram, photograph, illustration, or AI-generated conceptual image.
-- **Glossary entry:** carefully defined term with context and references.
-- **Correction record:** transparent record of a material correction or update.
+- **Capability record:** a method, workflow, benchmark, tool, or documented improvement.
+- **Technical project:** code, architecture, prototype, test results, and known limitations.
+- **Editorial asset:** article, script, visual, glossary entry, or correction record.
 
 ## Evidence labels
 - **Established:** supported by convergent, high-quality evidence.
@@ -36,48 +52,51 @@ PLURIBUS Journal Library is the journal's curated knowledge archive. It preserve
 - **Hypothesis:** proposed explanation not yet established.
 - **Unknown:** evidence is currently insufficient to answer.
 
-These labels describe the state of evidence, not the popularity of an idea.
+These labels describe the state of evidence, not the popularity of an idea. Internal experiments and model outputs are not automatically scientific evidence.
 
-## Editorial safeguards
-1. Every factual claim of consequence must be traceable to a source.
-2. Sources must be evaluated for authority, methods, date, conflicts, and limitations.
-3. Primary research should be preferred where appropriate; reviews and institutional sources provide context.
-4. Contradictory evidence must be recorded, not hidden.
-5. AI-generated visuals must be labelled as conceptual when they do not depict observed reality.
-6. Dataset origin, transformations, units, and licensing must be documented.
-7. Corrections must preserve a visible history.
-8. Publication requires human editor approval. A score never overrides a failed accuracy or source-reliability gate.
+## Editorial and research safeguards
+1. Consequential factual claims must be traceable to sources or clearly identified as original analysis.
+2. Sources are evaluated for authority, methods, date, conflicts, and limitations.
+3. Primary research is preferred where appropriate; reviews and institutional sources provide context.
+4. Contradictory evidence and negative results are recorded, not hidden.
+5. Experiments document methods, assumptions, inputs, outputs, and reproducibility limits.
+6. AI-generated visuals are labelled as conceptual when they do not depict observed reality.
+7. Dataset origin, transformations, units, and licensing are documented.
+8. Corrections and revisions preserve a visible history.
+9. Library inclusion does not imply truth, validation, or publication approval.
 
 ## Suggested record metadata
-- ID and title
-- Collection and subtopic
-- Language
-- Record type and publication status
+- ID, title, domain, collection, and subtopic
+- Record type, language, and status
 - Author / contributor and AI contribution disclosure
 - Created, reviewed, and updated dates
-- Summary and keywords
-- Main claims and evidence labels
-- Sources and claim-to-source mapping
-- Methods, limitations, and uncertainty
-- Related records
-- Rights / license and asset provenance
-- Editorial review score and reviewer decision
+- Research question, summary, and keywords
+- Claims, evidence labels, sources, and claim-to-source mapping
+- Methods, assumptions, data provenance, limitations, and uncertainty
+- Results, negative results, and reproducibility notes
+- Related records, rights / license, and asset provenance
+- Review scores, reviewer notes, and human decision where applicable
 
-## Publication states
-- **Draft:** being prepared.
-- **Research:** evidence gathering in progress.
+## Record lifecycle
+- **Inbox:** captured but not assessed.
+- **Draft:** being structured.
+- **Research:** evidence gathering or experiment in progress.
+- **Testing:** method, data, or claims under evaluation.
 - **Revision:** further work required.
-- **Editorial review:** ready for human assessment.
-- **Approved:** explicitly approved by the editor.
+- **Internal review:** ready for quality assessment.
+- **Editorial review:** candidate for human publication decision.
+- **Approved:** explicitly approved by the Editor-in-Chief for a defined use.
 - **Published:** publicly released.
 - **Archived:** retained but no longer current.
-- **Corrected:** published record with a documented correction.
+- **Corrected:** record with a documented correction.
+
+A record can be useful for internal development without ever becoming a public article.
 
 ## Initial seed record
-The first pilot dossier is **The Invisible Universe / Evrenin Görünmeyen Yüzü**. It remains in research and revision until its sources, scientific claims, data visualizations, bilingual text, and editorial review are complete. It is not automatically approved for publication.
+The first pilot dossier is **The Invisible Universe / Evrenin Görünmeyen Yüzü**. It remains in research and revision until its sources, scientific claims, data visualizations, bilingual text, and editorial review are complete. It is not approved for publication.
 
 ## Governance
-The Founder / Editor-in-Chief retains final editorial authority. PLURIBUS may research, draft, challenge, cross-check, and recommend; it cannot independently grant final publication approval.
+The Founder / Editor-in-Chief retains final authority over public publication and strategic direction. PLURIBUS may research, draft, test, challenge, cross-check, and recommend. It must disclose uncertainty and cannot independently grant final publication approval.
 
-## Implementation note
-This directory establishes the content and governance model. It does not itself create a public-facing Library page or change the production website.
+## Implementation status
+This directory defines the Library's knowledge and development model. It does not itself create a public-facing Library page or change the production website.
