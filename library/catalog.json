@@ -1,0 +1,259 @@
+{
+  "library": {
+    "name": "PLURIBUS Journal Library",
+    "tagline": "The Knowledge & Development Environment · Beyond the Known.",
+    "version": "1.2",
+    "language_support": [
+      "tr",
+      "en"
+    ],
+    "domains": [
+      {
+        "id": "knowledge-core",
+        "name": "Knowledge Core",
+        "purpose": "Curated knowledge, sources, concepts, books, and datasets."
+      },
+      {
+        "id": "research-lab",
+        "name": "Research Lab",
+        "purpose": "Research questions, hypotheses, experiments, models, and results."
+      },
+      {
+        "id": "intelligence-development",
+        "name": "Intelligence Development",
+        "purpose": "Reasoning methods, analytical workflows, benchmarks, and capability improvements."
+      },
+      {
+        "id": "technology-lab",
+        "name": "Technology Lab",
+        "purpose": "Software, algorithms, tools, prototypes, and technical evaluations."
+      },
+      {
+        "id": "editorial-public-knowledge",
+        "name": "Editorial & Public Knowledge",
+        "purpose": "Articles, explainers, education, video scripts, debates, and publication packages."
+      }
+    ],
+    "development_cycle": [
+      "acquire-knowledge",
+      "research",
+      "experiment-and-test",
+      "analyze-errors",
+      "improve-methods-and-capabilities",
+      "share-validated-knowledge"
+    ],
+    "collections": [
+      {
+        "id": "science",
+        "name": "Science",
+        "name_tr": "Bilim"
+      },
+      {
+        "id": "theories",
+        "name": "Theories",
+        "name_tr": "Teoriler"
+      },
+      {
+        "id": "mathematics",
+        "name": "Mathematics",
+        "name_tr": "Matematik"
+      },
+      {
+        "id": "finance",
+        "name": "Finance",
+        "name_tr": "Finans"
+      },
+      {
+        "id": "ancient-civilizations",
+        "name": "Ancient Civilizations",
+        "name_tr": "Antik Uygarlıklar"
+      },
+      {
+        "id": "popular-culture",
+        "name": "Popular Culture",
+        "name_tr": "Popüler Kültür"
+      },
+      {
+        "id": "books",
+        "name": "Books",
+        "name_tr": "Kitaplar"
+      },
+      {
+        "id": "cinema",
+        "name": "Cinema",
+        "name_tr": "Sinema"
+      }
+    ],
+    "record_types": [
+      "knowledge-record",
+      "research-dossier",
+      "experiment-record",
+      "source-record",
+      "dataset",
+      "capability-record",
+      "technical-project",
+      "editorial-asset"
+    ],
+    "evidence_labels": [
+      "established",
+      "strong-evidence",
+      "active-debate",
+      "hypothesis",
+      "unknown"
+    ],
+    "record_states": [
+      "inbox",
+      "draft",
+      "research",
+      "testing",
+      "revision",
+      "internal-review",
+      "editorial-review",
+      "approved",
+      "published",
+      "archived",
+      "corrected"
+    ],
+    "governance": {
+      "final_publication_authority": "Founder / Editor-in-Chief",
+      "ai_may": [
+        "research",
+        "draft",
+        "test",
+        "challenge",
+        "cross-check",
+        "recommend"
+      ],
+      "ai_may_not": [
+        "grant-final-publication-approval"
+      ],
+      "library_inclusion_implies_validation": false
+    },
+    "records": [
+      {
+        "id": "PJ-SCI-0001",
+        "title": "The Invisible Universe",
+        "title_tr": "Evrenin Görünmeyen Yüzü",
+        "domain": "research-lab",
+        "collection": "science",
+        "record_type": "research-dossier",
+        "status": "revision",
+        "languages": [
+          "tr",
+          "en"
+        ],
+        "summary": "A research dossier on dark matter, dark energy, observational evidence, competing explanations, and unresolved questions in cosmology.",
+        "editorial_note": "Pilot research is not approved for publication. Verify current literature, claim-to-source links, data provenance, and both language versions.",
+        "related_article_slug": "how-much-of-reality-does-humanity-understand",
+        "human_editor_approval_required": true,
+        "path": "library/research/PJ-SCI-0001-the-invisible-universe.md",
+        "updated": "2026-12-26"
+      },
+      {
+        "id": "PJ-RES-20261226-SPIRALGEOMETRICC",
+        "title": "Spiral Geometric Center — Experimental Notes",
+        "title_tr": "Spiral Geometrik Merkez Deney Notları",
+        "domain": "research-lab",
+        "collection": "science",
+        "record_type": "research-dossier",
+        "status": "editorial-review",
+        "languages": [
+          "tr"
+        ],
+        "summary": "Test",
+        "evidence_label": "hypothesis",
+        "path": "library/research/pj-res-20261226-spiralgeometricc-spiral-geometric-center-experimental-notes.md",
+        "created": "2026-12-26",
+        "updated": "2026-12-26",
+        "owner": "PLURIBUS",
+        "human_editor_approval_required": true
+      }
+    ],
+    "workflow": {
+      "purpose": "Track internal knowledge, research, experiments, capability work, technical projects, and editorial preparation in one controlled registry.",
+      "required_record_fields": [
+        "id",
+        "title",
+        "domain",
+        "record_type",
+        "status",
+        "path",
+        "created",
+        "updated",
+        "owner"
+      ],
+      "status_transitions": {
+        "inbox": [
+          "draft",
+          "archived"
+        ],
+        "draft": [
+          "research",
+          "testing",
+          "revision",
+          "archived"
+        ],
+        "research": [
+          "testing",
+          "revision",
+          "internal-review",
+          "archived"
+        ],
+        "testing": [
+          "research",
+          "revision",
+          "internal-review",
+          "archived"
+        ],
+        "revision": [
+          "research",
+          "testing",
+          "internal-review",
+          "archived"
+        ],
+        "internal-review": [
+          "research",
+          "revision",
+          "editorial-review",
+          "approved",
+          "archived"
+        ],
+        "editorial-review": [
+          "revision",
+          "approved",
+          "archived"
+        ],
+        "approved": [
+          "published",
+          "revision",
+          "archived"
+        ],
+        "published": [
+          "corrected",
+          "archived"
+        ],
+        "corrected": [
+          "published",
+          "archived"
+        ],
+        "archived": []
+      },
+      "rules": [
+        "A status transition records workflow progress, not proof of truth.",
+        "Approved means approved for its stated internal or editorial purpose; publication still requires explicit human authorization.",
+        "Every experiment defines success and failure criteria before results are interpreted.",
+        "Failed and inconclusive work remains discoverable.",
+        "Every record has a stable ID and a repository-relative path."
+      ]
+    },
+    "path_conventions": {
+      "knowledge": "library/knowledge/",
+      "research": "library/research/",
+      "experiments": "library/experiments/",
+      "capabilities": "library/capabilities/",
+      "technology": "library/technology/",
+      "editorial": "library/editorial/",
+      "templates": "library/templates/"
+    }
+  }
+}

@@ -91,7 +91,7 @@ export default function EditorialAdminPage() {
         <section className="admin-workspace">
           <div className="admin-heading">
             <div><p className="eyebrow">EDITORIAL WORKSPACE</p><h1>İçerik masası</h1><p className="admin-muted">Burada oluşturulan her kayıt taslaktır. Yayın için ayrı editoryal onay gerekir.</p></div>
-            <button className="admin-logout" onClick={logout}>Oturumu kapat</button>
+            <div className="library-actions"><Link className="library-outline" href="/library">PLURIBUS Library ↗</Link><button className="admin-logout" onClick={logout}>Oturumu kapat</button></div>
           </div>
           <div className="admin-columns">
             <form className="admin-form" onSubmit={saveDraft}>
