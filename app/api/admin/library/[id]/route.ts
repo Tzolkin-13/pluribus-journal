@@ -1,10 +1,11 @@
 import { NextRequest,NextResponse } from "next/server";
 import { isAdminRequest } from "@/lib/admin-auth";
 import { rejectCrossOrigin } from "@/lib/admin-security";
+import { GitHubApiError, libraryWriteErrorMessage, toLibraryWriteHttpStatus } from "@/lib/github-api-error";
 export const runtime="nodejs";
 const OWNER="Tzolkin-13",REPO="pluribus-journal",REF="feature/journal-library-foundation";
 function headers(token:string):HeadersInit{return{Accept:"application/vnd.github+json",Authorization:`Bearer ${token}`,"X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json"};}
-async function gh<T>(url:string,token:string,init?:RequestInit):Promise<T>{const r=await fetch(url,{...init,headers:{...headers(token),...(init?.headers??{})},cache:"no-store"});if(!r.ok)throw new Error(`GitHub API ${r.status}`);return r.json() as Promise<T>;}
+async function gh<T>(url:string,token:string,init?:RequestInit):Promise<T>{const r=await fetch(url,{...init,headers:{...headers(token),...(init?.headers??{})},cache:"no-store"});if(!r.ok)throw new GitHubApiError(r.status);return r.json() as Promise<T>;}
 export async function PATCH(request:NextRequest,{params}:{params:Promise<{id:string}>}){
  if(rejectCrossOrigin(request))return NextResponse.json({error:"Origin doğrulanamadı."},{status:403});
  if(!isAdminRequest(request))return NextResponse.json({error:"Yetkisiz."},{status:401});
@@ -23,5 +24,5 @@ export async function PATCH(request:NextRequest,{params}:{params:Promise<{id:str
   const tree=await gh<{sha:string}>(`${base}/git/trees`,token,{method:"POST",body:JSON.stringify({base_tree:head.tree.sha,tree:[{path:record.path,mode:"100644",type:"blob",sha:blobRecord.sha},{path:"library/catalog.json",mode:"100644",type:"blob",sha:blobCatalog.sha}]})}),commit=await gh<{sha:string}>(`${base}/git/commits`,token,{method:"POST",body:JSON.stringify({message:`Update Library record ${id}: ${nextStatus}`,tree:tree.sha,parents:[branch.object.sha]})});
   await gh(`${base}/git/refs/heads/${REF}`,token,{method:"PATCH",body:JSON.stringify({sha:commit.sha,force:false})});
   return NextResponse.json({ok:true,record,commit:commit.sha});
- }catch(error){return NextResponse.json({error:error instanceof Error?error.message:"Kayıt güncellenemedi."},{status:502});}
+ }catch(error){const status=toLibraryWriteHttpStatus(error);return NextResponse.json({error:libraryWriteErrorMessage(status)},{status});}
 }
