@@ -2,7 +2,7 @@ name: Library Preview Quality Gate
 
 on:
   pull_request:
-    branches: [main, security/distributed-login-rate-limit]
+    branches: [main, security/distributed-login-rate-limit, fix/p0-security-data-integrity]
   push:
     branches: ["feature/journal-library-foundation"]
 
@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   quality:
-    name: Typecheck, lint and production build
+    name: Typecheck, audit, lint and production build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -22,6 +22,8 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
       - name: Automated tests
         run: npm test
       - name: TypeScript check
