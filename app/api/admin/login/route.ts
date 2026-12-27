@@ -5,6 +5,20 @@ import { checkLoginRateLimit, rejectCrossOrigin } from "@/lib/admin-security";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
+function getRateLimitFailureCode(error: unknown) {
+  if (error instanceof Error) {
+    if (error.message === "Distributed login rate limiting is not configured.") {
+      return "missing_redis_credentials";
+    }
+    if (error.message === "Trusted client IP is unavailable.") {
+      return "missing_trusted_ip";
+    }
+  }
+
+  // Do not log provider error messages: they may contain sensitive request details.
+  return "redis_request_failed";
+}
+
 export async function POST(request: NextRequest) {
   if (rejectCrossOrigin(request)) {
     return NextResponse.json(
@@ -16,7 +30,13 @@ export async function POST(request: NextRequest) {
   let limit: Awaited<ReturnType<typeof checkLoginRateLimit>>;
   try {
     limit = await checkLoginRateLimit(request);
-  } catch {
+  } catch (error) {
+    // Log only a fixed, allowlisted reason. Never log tokens, URLs, IPs,
+    // request headers, passwords, or raw provider error messages.
+    console.error("[admin-login] rate_limit_unavailable", {
+      reason: getRateLimitFailureCode(error),
+    });
+
     // Fail closed: never bypass brute-force protection if Redis is unavailable
     // or the trusted edge IP / required credentials are missing.
     return NextResponse.json(
