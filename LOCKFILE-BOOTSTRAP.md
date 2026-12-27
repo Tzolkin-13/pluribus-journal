@@ -1,0 +1,1 @@
+Temporary trigger for generating package-lock.json on GitHub Actions using Node.js 22 and npm 10. The bootstrap workflow will be removed after the lockfile is committed.
