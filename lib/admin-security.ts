@@ -1,53 +1,50 @@
+import { createHash } from "node:crypto";
+import { Ratelimit } from "@upstash/ratelimit";
+import { Redis } from "@upstash/redis";
 import type { NextRequest } from "next/server";
 
-type AttemptState = { failures: number; windowStartedAt: number; blockedUntil: number };
-const attempts = new Map<string, AttemptState>();
-const WINDOW_MS = 15 * 60 * 1000;
-const MAX_FAILURES = 5;
-const LOCK_MS = 15 * 60 * 1000;
-const MAX_KEYS = 10_000;
+const LOGIN_LIMIT = 5;
+const LOGIN_WINDOW = "15 m";
 
-function clientKey(request: NextRequest) {
-  // Vercel supplies x-real-ip at its trusted edge. Fall back to a shared bucket
-  // rather than trusting arbitrary forwarded-for chains from the client.
-  return request.headers.get("x-real-ip")?.trim() || "unknown";
-}
+let loginLimiter: Ratelimit | undefined;
 
-function prune(now: number) {
-  for (const [key, value] of attempts) {
-    if (value.blockedUntil <= now && now - value.windowStartedAt > WINDOW_MS) attempts.delete(key);
+function getLoginLimiter() {
+  const url = process.env.UPSTASH_REDIS_REST_URL;
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+  if (!url || !token) {
+    throw new Error("Distributed login rate limiting is not configured.");
   }
-  while (attempts.size > MAX_KEYS) {
-    const oldest = attempts.keys().next().value;
-    if (!oldest) break;
-    attempts.delete(oldest);
+
+  if (!loginLimiter) {
+    loginLimiter = new Ratelimit({
+      redis: new Redis({ url, token, enableTelemetry: false }),
+      limiter: Ratelimit.slidingWindow(LOGIN_LIMIT, LOGIN_WINDOW),
+      analytics: false,
+      ephemeralCache: false,
+      enableTelemetry: false,
+      prefix: "pluribus-journal:admin-login:v1",
+    });
   }
+
+  return loginLimiter;
 }
 
-export function checkLoginRateLimit(request: NextRequest) {
-  const now = Date.now();
-  prune(now);
-  const state = attempts.get(clientKey(request));
-  if (!state || state.blockedUntil <= now) return { allowed: true, retryAfter: 0 };
-  return { allowed: false, retryAfter: Math.max(1, Math.ceil((state.blockedUntil - now) / 1000)) };
-}
+export async function checkLoginRateLimit(request: NextRequest) {
+  // Vercel's trusted edge provides x-real-ip. Do not accept client-controlled
+  // x-forwarded-for chains as an identity source.
+  const ip = request.headers.get("x-real-ip")?.trim();
+  if (!ip) {
+    throw new Error("Trusted client IP is unavailable.");
+  }
 
-export function recordFailedLogin(request: NextRequest) {
-  const now = Date.now();
-  prune(now);
-  const key = clientKey(request);
-  const current = attempts.get(key);
-  const state = !current || now - current.windowStartedAt >= WINDOW_MS
-    ? { failures: 0, windowStartedAt: now, blockedUntil: 0 }
-    : current;
-  state.failures += 1;
-  if (state.failures >= MAX_FAILURES) state.blockedUntil = now + LOCK_MS;
-  attempts.set(key, state);
-  return { blocked: state.blockedUntil > now, retryAfter: Math.max(1, Math.ceil((state.blockedUntil - now) / 1000)) };
-}
+  // Hash the IP before using it as a Redis identifier to avoid storing raw IPs.
+  const identifier = createHash("sha256").update(ip).digest("hex");
+  const result = await getLoginLimiter().limit(identifier);
 
-export function clearFailedLogins(request: NextRequest) {
-  attempts.delete(clientKey(request));
+  return {
+    allowed: result.success,
+    retryAfter: Math.max(1, Math.ceil((result.reset - Date.now()) / 1000)),
+  };
 }
 
 export function hasTrustedSameOrigin(request: NextRequest) {
