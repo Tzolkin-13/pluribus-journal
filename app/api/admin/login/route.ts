@@ -87,7 +87,17 @@ export async function POST(request: NextRequest) {
       maxAge: session.maxAge,
     });
     return response;
-  } catch {
+  } catch (error) {
+    let reason = "admin_auth_failed";
+    if (error instanceof Error) {
+      if (error.message === "JOURNAL_ADMIN_PASSWORD must be at least 16 characters.") {
+        reason = "missing_admin_password";
+      } else if (error.message === "JOURNAL_SESSION_SECRET must be at least 32 characters.") {
+        reason = "missing_session_secret";
+      }
+    }
+    // Fixed allowlisted reason only; never log credentials or raw errors.
+    console.error("[admin-login] admin_auth_unavailable", { reason });
     return NextResponse.json(
       { error: "Yönetici ortam değişkenleri yapılandırılmamış." },
       { status: 503, headers: { "Cache-Control": "no-store" } },
