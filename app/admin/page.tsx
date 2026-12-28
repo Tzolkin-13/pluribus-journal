@@ -16,6 +16,7 @@ export default function EditorialAdminPage() {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [drafts, setDrafts] = useState<Draft[]>([]);
+  const [editingSlug, setEditingSlug] = useState<string | null>(null);
   const [form, setForm] = useState({
     slug: "", category: "science", date: new Date().toISOString().slice(0, 10),
     author: "", readingMinutes: "8", titleTr: "", titleEn: "",
@@ -56,18 +57,43 @@ export default function EditorialAdminPage() {
     setForm((current) => ({ ...current, [key]: value }));
   }
 
+  async function editDraft(fileName: string) {
+    const slug = fileName.replace(/\.json$/, "");
+    setBusy(true); setMessage("");
+    try {
+      const response = await fetch(`/api/admin/articles/${encodeURIComponent(slug)}`, { cache: "no-store" });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error ?? "Taslak açılamadı.");
+      const article = data.article;
+      setForm({
+        slug: article.slug, category: article.category, date: article.date, author: article.author,
+        readingMinutes: String(article.readingMinutes), titleTr: article.title?.tr ?? "", titleEn: article.title?.en ?? "",
+        excerptTr: article.excerpt?.tr ?? "", excerptEn: article.excerpt?.en ?? "",
+        contentTr: (article.content?.tr ?? []).join("\n"), contentEn: (article.content?.en ?? []).join("\n"),
+        sources: (article.sources ?? []).map((source: { label: string; url: string }) => `${source.label} | ${source.url}`).join("\n"),
+      });
+      setEditingSlug(slug); setMessage(`“${slug}” taslağı düzenleme için açıldı.`);
+    } catch (error) { setMessage(error instanceof Error ? error.message : "Taslak açılamadı."); }
+    finally { setBusy(false); }
+  }
+
+  function resetEditor(nextMessage = "Yeni taslak formu hazır.") {
+    setEditingSlug(null);
+    setForm((current) => ({ ...current, slug: "", titleTr: "", titleEn: "", excerptTr: "", excerptEn: "", contentTr: "", contentEn: "", sources: "" }));
+    setMessage(nextMessage);
+  }
+
   async function saveDraft(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault(); setBusy(true); setMessage("");
     try {
-      const response = await fetch("/api/admin/articles", {
-        method: "POST", headers: { "Content-Type": "application/json" },
+      const response = await fetch(editingSlug ? `/api/admin/articles/${encodeURIComponent(editingSlug)}` : "/api/admin/articles", {
+        method: editingSlug ? "PUT" : "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...form, readingMinutes: Number(form.readingMinutes) }),
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error ?? "Taslak kaydedilemedi.");
-      setMessage("Taslak GitHub'a kaydedildi. Yayınlanmadı; editoryal inceleme bekliyor.");
-      setForm((current) => ({ ...current, slug: "", titleTr: "", titleEn: "", excerptTr: "", excerptEn: "", contentTr: "", contentEn: "", sources: "" }));
-      await loadDrafts();
+      const successMessage = editingSlug ? "Taslak güncellendi. Henüz yayımlanmadı." : "Taslak GitHub'a kaydedildi. Yayınlanmadı; editoryal inceleme bekliyor.";
+      resetEditor(successMessage); await loadDrafts();
     } catch (error) { setMessage(error instanceof Error ? error.message : "Kaydetme başarısız."); }
     finally { setBusy(false); }
   }
@@ -95,7 +121,7 @@ export default function EditorialAdminPage() {
           </div>
           <div className="admin-columns">
             <form className="admin-form" onSubmit={saveDraft}>
-              <h2>Yeni makale taslağı</h2>
+              <h2>{editingSlug ? `Taslağı düzenle: ${editingSlug}` : "Yeni makale taslağı"}</h2>
               <div className="admin-two">
                 <div><label>Kısa ad (slug)</label><input value={form.slug} onChange={(e) => update("slug", e.target.value)} placeholder="ornek-makale" required /></div>
                 <div><label>Kategori</label><select value={form.category} onChange={(e) => update("category", e.target.value)}>{categories.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></div>
@@ -114,12 +140,13 @@ export default function EditorialAdminPage() {
               <h3>Kaynaklar</h3>
               <label>Her satır: Kaynak başlığı | https://adres</label>
               <textarea rows={3} value={form.sources} onChange={(e) => update("sources", e.target.value)} placeholder={"Makale / kurum / tarih | https://…"} />
-              <button disabled={busy}>{busy ? "Kaydediliyor…" : "Taslağı GitHub'a kaydet"}</button>
+              <button disabled={busy}>{busy ? "Kaydediliyor…" : editingSlug ? "Taslağı güncelle" : "Taslağı GitHub'a kaydet"}</button>
+              {editingSlug && <button type="button" className="admin-logout" disabled={busy} onClick={() => resetEditor()}>Düzenlemeyi iptal et</button>}
               {message && <p className="admin-message" role="status">{message}</p>}
             </form>
             <aside className="admin-drafts">
               <h2>Kayıtlı taslaklar <span>{drafts.length}</span></h2>
-              {drafts.length ? <ul>{drafts.map((draft) => <li key={draft.path}><a href={draft.url ?? "#"} target="_blank" rel="noreferrer">{draft.name} ↗</a></li>)}</ul> : <p className="admin-muted">Henüz taslak yok.</p>}
+              {drafts.length ? <ul>{drafts.map((draft) => <li key={draft.path}><button type="button" className="admin-draft-link" disabled={busy} onClick={() => void editDraft(draft.name)}>{draft.name} · Düzenle</button> <a href={draft.url ?? "#"} target="_blank" rel="noreferrer">GitHub ↗</a></li>)}</ul> : <p className="admin-muted">Henüz taslak yok.</p>}
               <p className="admin-note">Bu panel yayınlama yetkisi taşımaz. Taslaklar içerik deposunda kalır; editör onayı ve yayın dalına alınma işlemi ayrı yürütülür.</p>
             </aside>
           </div>
