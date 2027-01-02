@@ -5,10 +5,11 @@ import { getLibraryRef, githubContentsUrl, isSafeLibraryRecordPath } from "../li
 test("Library ref defaults to main and accepts an explicit feature ref", () => {
   assert.equal(getLibraryRef(""), "main");
   assert.equal(getLibraryRef("feature/library-v2"), "feature/library-v2");
+  assert.equal(getLibraryRef(" main "), "main");
 });
 
 test("Library ref rejects unsafe Git ref values", () => {
-  for (const ref of ["../main", "feature/../main", "main?download=1", "feature\\branch", "main ", "-main", "feature//branch"]) {
+  for (const ref of ["../main", "feature/../main", "main?download=1", "feature\\branch", "-main", "feature//branch"]) {
     assert.throws(() => getLibraryRef(ref), /not a valid Git ref/);
   }
 });
