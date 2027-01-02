@@ -157,3 +157,14 @@ The first implementation slice is now present on `feature/library-v2-functional-
 ### Verification state
 
 These changes are committed to the feature branch, but they are **not yet verified by a completed CI run or live Preview test**. Do not call the work production-ready until GitHub Actions passes and the Preview checklist is completed. The implementation remains subject to Dual Review and human approval.
+
+
+### CI observations and current blockers
+
+- The first Library Quality Gate run completed dependency installation and `npm audit --audit-level=high` with **zero reported vulnerabilities**.
+- Its automated tests reported 13/14 passing. The single failure was a test that expected a whitespace-padded ref to be rejected, while the implementation intentionally trims environment values. The test was corrected to assert the documented normalization behavior.
+- A separate Verify Journal workflow completed lint and production build successfully on the preceding PR revision.
+- The corrected Library Quality Gate has not yet produced a new run result for the latest branch revision; therefore the full gate remains **unverified**.
+- Vercel currently reports no project linked to `Tzolkin-13/pluribus-journal`, so there is no Preview deployment available for end-to-end UI verification.
+
+Do not merge or describe V2 as production-ready until the latest full test, typecheck, lint, audit, and build results are green and a Preview environment is available for the operational checks.
