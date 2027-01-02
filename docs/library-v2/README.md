@@ -134,3 +134,26 @@ V2 is complete only when:
 - Security, test, typecheck, lint, dependency audit, and production build gates pass.
 - Preview behavior is verified and documented.
 - Production promotion and public publication remain explicit human decisions.
+
+
+## 9. Implementation update — 2027-01-02
+
+The first implementation slice is now present on `feature/library-v2-functional-verification`:
+
+- Added `lib/library-config.ts` as the single source for Library Git ref selection and safe GitHub contents URLs.
+- Library API routes now use `LIBRARY_GITHUB_REF`; the safe default is `main`. Preview environments can explicitly select a non-production ref through that environment variable.
+- Added authenticated record-detail API retrieval with catalog membership and repository-path validation.
+- Added an internal record detail page and routed catalog records to it instead of linking every record directly to a legacy feature branch.
+- Added focused tests for ref validation, URL construction, and record-path boundaries.
+- Added detail-page layout styles.
+
+### Environment contract
+
+- `LIBRARY_GITHUB_REF` is optional and defaults to `main`.
+- Set it to a dedicated non-production branch in Preview if Preview must isolate writes.
+- Do not use a feature branch as the Production ref.
+- Existing `GITHUB_CONTENTS_TOKEN`, admin password, session secret, and Redis settings remain deployment-managed secrets; this change does not create or modify them.
+
+### Verification state
+
+These changes are committed to the feature branch, but they are **not yet verified by a completed CI run or live Preview test**. Do not call the work production-ready until GitHub Actions passes and the Preview checklist is completed. The implementation remains subject to Dual Review and human approval.
