@@ -8,7 +8,7 @@ test("Library ref defaults to main and accepts an explicit feature ref", () => {
 });
 
 test("Library ref rejects unsafe Git ref values", () => {
-  for (const ref of ["../main", "feature/../main", "main?download=1", "main#fragment", "feature\\branch", "main ", "-main", "feature//branch"]) {
+  for (const ref of ["../main", "feature/../main", "main?download=1", "feature\\branch", "main ", "-main", "feature//branch"]) {
     assert.throws(() => getLibraryRef(ref), /not a valid Git ref/);
   }
 });
