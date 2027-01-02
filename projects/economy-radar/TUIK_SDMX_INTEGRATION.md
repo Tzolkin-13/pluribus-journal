@@ -88,3 +88,33 @@ Not yet verified:
 - Any production ingestion or scheduled refresh.
 
 No live ingestion is claimed until these remaining checks pass.
+
+
+## January 3, 2027 verification run
+
+Official documentation was re-checked on 2027-01-03:
+- The public documentation page is available and describes authenticated SDMX access.
+- The documented inventory request is `GET /rest/dataflow/TR/latest` with a Bearer access token.
+- A direct unauthenticated attempt to open the inventory endpoint did not return a usable dataflow payload in this research environment. This is not evidence that the endpoint or dataset is absent; it is an access/authentication limitation.
+- Therefore the retail dataflow ID, DSD, dimension order, and series codes remain intentionally unresolved. No guessed identifier has been added to code.
+
+The October 2026 official bulletin confirms:
+- Retail trade total: +5.6% year-on-year; -0.4% month-on-month.
+- Month-on-month comparisons are based on seasonally and calendar-adjusted observations.
+- Year-on-year comparisons are based on calendar-adjusted observations.
+- The bulletin announces 11 January 2027 as the next release date.
+
+The bulletin's linked metadata describes the series:
+- Geography: Türkiye.
+- Base year: 2021=100.
+- Coverage starts in January 2010.
+- Volume index measures sales values at constant prices and removes price effects.
+- Ciro (turnover) is a separate nominal value concept, excluding VAT and certain other income categories; it is not profit.
+
+## Next execution gate
+
+Before implementing the live adapter, one of the following is required:
+1. The user configures their own TÜİK API key locally and runs the documented inventory discovery command, sharing only the resulting non-secret dataflow/DSD metadata; or
+2. An authorized execution environment is configured with the API key as a local secret/environment variable, never committed to Git and never pasted into chat.
+
+Once the authenticated metadata is available, implementation can proceed with exact series keys. Until then, retain the CSV import path and do not claim automated live ingestion.
