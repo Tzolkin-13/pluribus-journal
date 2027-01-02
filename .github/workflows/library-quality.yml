@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main, security/distributed-login-rate-limit, fix/p0-security-data-integrity]
   push:
-    branches: ["feature/journal-library-foundation"]
+    branches: ["feature/journal-library-foundation", "feature/library-v2-functional-verification"]
 
 permissions:
   contents: read
