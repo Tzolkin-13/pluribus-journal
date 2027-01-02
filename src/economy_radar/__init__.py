@@ -1,0 +1,1 @@
+"""Economy Radar prototype package."""
