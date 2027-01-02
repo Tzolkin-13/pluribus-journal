@@ -38,6 +38,7 @@ export async function PATCH(request:NextRequest,{params}:{params:Promise<{id:str
  try{
   const ref=getLibraryRef(),base=`https://api.github.com/repos/${OWNER}/${REPO}`,branch=await gh<{object:{sha:string}}>(`${base}/git/ref/heads/${encodeURIComponent(ref).replace(/%2F/g,"/")}`,token),head=await gh<{tree:{sha:string}}>(`${base}/git/commits/${branch.object.sha}`,token),file=await gh<{content:string}>(githubContentsUrl("library/catalog.json",ref),token),catalog=JSON.parse(Buffer.from(file.content.replace(/\n/g,""),"base64").toString("utf8")),lib=catalog.library,record=lib.records.find((item:{id:string})=>item.id===id);
   if(!record)return NextResponse.json({error:"Kayıt bulunamadı."},{status:404});
+  if(!isSafeLibraryRecordPath(record.path))return NextResponse.json({error:"Kayıt dosya yolu geçersiz."},{status:422});
   const allowed=lib.workflow.status_transitions[record.status] as string[]|undefined;
   if(!allowed||!allowed.includes(nextStatus))return NextResponse.json({error:"Bu durum geçişine izin verilmiyor."},{status:409});
   const recordFile=await gh<{content:string;sha:string}>(githubContentsUrl(record.path,ref),token),markdown=Buffer.from(recordFile.content.replace(/\n/g,""),"base64").toString("utf8");
