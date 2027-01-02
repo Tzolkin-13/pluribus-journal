@@ -5,7 +5,7 @@ import Link from "next/link";
 
 type RecordItem = {
   id: string; title: string; title_tr?: string; domain: string; collection: string;
-  record_type: string; status: string; updated?: string; languages?: string[]; summary?: string;
+  record_type: string; status: string; evidence_label?: string; updated?: string; languages?: string[]; summary?: string;
   path?: string; related_article_slug?: string; editorial_note?: string;
 };
 type Catalog = {
@@ -88,7 +88,7 @@ export default function LibraryWorkspace() {
     const term=query.trim().toLocaleLowerCase("tr-TR").normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"");
     const searchable=[item.id,item.title,item.title_tr??"",item.summary??""].join(" ").toLocaleLowerCase("tr-TR").normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"");
     const matchesText=!term||searchable.includes(term);
-    return matchesText&&(status==="all"||item.status===status)&&(domain==="all"||item.domain===domain)&&(recordType==="all"||item.record_type===recordType)&&(evidence==="all"||((item as RecordItem & {evidence_label?:string}).evidence_label??"unknown")===evidence);
+    return matchesText&&(status==="all"||item.status===status)&&(domain==="all"||item.domain===domain)&&(recordType==="all"||item.record_type===recordType)&&(evidence==="all"||(item.evidence_label??"unknown")===evidence);
   }),[records,query,status,domain,recordType,evidence]);
   const activeCount=records.filter((item)=>!["published","archived"].includes(item.status)).length;
 
