@@ -33,6 +33,8 @@ export default function LibraryWorkspace() {
   const [query,setQuery] = useState("");
   const [status,setStatus] = useState("all");
   const [domain,setDomain] = useState("all");
+  const [recordType,setRecordType] = useState("all");
+  const [evidence,setEvidence] = useState("all");
   const [showCreate,setShowCreate] = useState(false);
   const [saving,setSaving] = useState(false);
   const [draft,setDraft] = useState({title:"",title_tr:"",domain:"research-lab",record_type:"research-dossier",collection:"science",owner:"PLURIBUS",summary:"",evidence_label:"hypothesis",content:""});
@@ -83,10 +85,11 @@ export default function LibraryWorkspace() {
 
   const records=useMemo(()=>catalog?.records??[],[catalog]);
   const filtered=useMemo(()=>records.filter((item)=>{
-    const term=query.trim().toLocaleLowerCase();
-    const matchesText=!term||[item.id,item.title,item.title_tr??"",item.summary??""].join(" ").toLocaleLowerCase().includes(term);
-    return matchesText&&(status==="all"||item.status===status)&&(domain==="all"||item.domain===domain);
-  }),[records,query,status,domain]);
+    const term=query.trim().toLocaleLowerCase("tr-TR").normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"");
+    const searchable=[item.id,item.title,item.title_tr??"",item.summary??""].join(" ").toLocaleLowerCase("tr-TR").normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"");
+    const matchesText=!term||searchable.includes(term);
+    return matchesText&&(status==="all"||item.status===status)&&(domain==="all"||item.domain===domain)&&(recordType==="all"||item.record_type===recordType)&&(evidence==="all"||((item as RecordItem & {evidence_label?:string}).evidence_label??"unknown")===evidence);
+  }),[records,query,status,domain,recordType,evidence]);
   const activeCount=records.filter((item)=>!["published","archived"].includes(item.status)).length;
 
   return <main className="admin-shell library-shell">
@@ -117,6 +120,8 @@ export default function LibraryWorkspace() {
         <div className="library-filters">
           <input aria-label="Kayıtlarda ara" placeholder="Başlık, kimlik veya özet ara…" value={query} onChange={(event)=>setQuery(event.target.value)}/>
           <select aria-label="Duruma göre filtrele" value={status} onChange={(event)=>setStatus(event.target.value)}><option value="all">Tüm durumlar</option>{catalog.record_states.map((value)=><option key={value} value={value}>{statusLabels[value]??value}</option>)}</select>
+          <select aria-label="Kayıt türüne göre filtrele" value={recordType} onChange={(event)=>setRecordType(event.target.value)}><option value="all">Tüm kayıt türleri</option>{["knowledge-record","research-dossier","experiment-record","source-record","dataset","capability-record","technical-project","editorial-asset"].map((value)=><option key={value} value={value}>{value}</option>)}</select>
+          <select aria-label="Kanıt durumuna göre filtrele" value={evidence} onChange={(event)=>setEvidence(event.target.value)}><option value="all">Tüm kanıt durumları</option>{["established","strong-evidence","active-debate","hypothesis","unknown"].map((value)=><option key={value} value={value}>{value}</option>)}</select>
           <div className="library-domain-filter" role="group" aria-label="Çalışma alanına göre filtrele"><button type="button" className={domain==="all"?"active":""} aria-pressed={domain==="all"} onClick={()=>setDomain("all")}>Tüm alanlar</button>{catalog.domains.map((item)=><button type="button" key={item.id} className={domain===item.id?"active":""} aria-pressed={domain===item.id} onClick={()=>setDomain(item.id)}>{item.name}</button>)}</div>
         </div>
         <div className="library-record-list">{filtered.map((item)=><article className="library-record" key={item.id}>
