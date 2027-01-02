@@ -8,7 +8,7 @@ export function getLibraryRef(value = process.env.LIBRARY_GITHUB_REF): string {
     ref.startsWith("-") ||
     ref.includes("..") ||
     ref.includes("@{") ||
-    /[~^:?*\\[\\]\\\\\s]/.test(ref) ||
+    Array.from(ref).some((character) => "~^:?*[]\\\\ \t\n\r".includes(character)) ||
     ref.startsWith("/") ||
     ref.endsWith("/") ||
     ref.endsWith(".") ||
