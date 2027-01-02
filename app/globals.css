@@ -180,3 +180,15 @@ button{font:inherit}
 
 
 .library-create-button{margin:0 0 0 auto!important;padding:12px 15px!important;white-space:nowrap}.library-create-form{border:1px solid #d8d3c7;background:#e9e5da;padding:25px;margin:25px 0}.library-create-head{display:flex;align-items:start;justify-content:space-between;margin-bottom:15px}.library-create-head .eyebrow{margin:0 0 7px}.library-create-head h3{font:27px 'Playfair Display',serif;margin:0}.library-create-head .library-cancel{background:transparent!important;color:#171916!important;border:1px solid #c9c1b2!important;padding:8px 12px!important;margin:0}.library-create-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}.library-create-grid label{display:flex;flex-direction:column;gap:7px}.library-create-grid .wide{grid-column:1/-1}.library-create-grid textarea{resize:vertical}.library-form-note{font-size:11px;color:#77766f;line-height:1.7;margin:15px 0}@media(max-width:650px){.library-create-grid{grid-template-columns:1fr}.library-create-grid .wide{grid-column:auto}.library-record-heading{align-items:start}.library-create-button{margin:0!important}}
+
+
+.library-record-detail{border:1px solid #d8d3c7;padding:28px;margin-top:25px;background:#eeebe2}
+.library-record-detail h2{font:34px 'Playfair Display',serif;font-weight:500;margin:15px 0 10px}
+.library-record-detail>p{font-size:13px;line-height:1.8;color:#68665f}
+.library-detail-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:25px 0}
+.library-detail-meta div{border-top:1px solid #d8d3c7;padding-top:9px}
+.library-detail-meta dt{font:9px 'DM Mono',monospace;color:#8a806e;text-transform:uppercase;margin-bottom:5px}
+.library-detail-meta dd{font-size:12px;color:#282a26;margin:0;overflow-wrap:anywhere}
+.library-record-content{margin-top:28px}
+.library-record-content pre{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #d8d3c7;background:#f1eee6;padding:22px;font:12px/1.8 'DM Mono',monospace;color:#343630;max-height:none;overflow:auto}
+@media(max-width:650px){.library-record-detail{padding:18px}.library-record-detail h2{font-size:27px}.library-detail-meta{grid-template-columns:1fr 1fr}.library-record-content pre{padding:14px;font-size:11px}}
